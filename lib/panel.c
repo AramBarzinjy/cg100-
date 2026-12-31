@@ -11,6 +11,8 @@
    every 10 to 25 ms. If they don't, nothing waits: a write is then one block sent as fast as the bus takes it, as before. */
 #include "cg.h"
 
+#include "lockmode.h"
+
 #include <gint/dma.h>
 #include <gint/drivers/r61524.h>
 #include <gint/gint.h>
@@ -152,6 +154,7 @@ void cg_panel_send(uint16_t const *fb, int y, int rows, bool wait)
 void dvram_switch(void);                /* (gint's own, for two frame buffers; one: nothing) */
 void dupdate(void)
 {
+    lockmode_draw();
     uint16_t *a, *b;
     dgetvram(&a, &b);
     cg_panel_send(gint_vram, 0, DHEIGHT, a == b);
