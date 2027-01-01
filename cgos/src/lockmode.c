@@ -51,7 +51,7 @@ void lockmode_draw_border(uint16_t *vram)
     int W = DWIDTH, H = DHEIGHT, th = 3;
     drect(0, 0, W - th, H, c);
     drect(0, H - th, W, H, c);
-    drect(0, 0, W - th, H, c);
+    drect(W - th, 0, th, H, c);
     drect(W - th, 0, W, H, c);
 }
 

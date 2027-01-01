@@ -1,3 +1,5 @@
+#define EXAM_LOCK 1
+/* Build define: compile the Exam-mode LockMode overlay into CGOS.g3a. */
 /* lockmode.h -- OS-level Exam-mode LockMode overlay (cg100+).
  * Drawn always-on, on TOP of every app/game and of cg100+ itself: we draw onto
  * gint_vram at the very top of dupdate() (lib/panel.c). Each app already drew
@@ -24,7 +26,7 @@
 #define DHEIGHT 224
 #endif
 #define EXAM_MAGENTA 0xF81F
-#define EXAM_MAGENTA_RGB EXAM_RGB(31, 3, 31)
+#define EXAM_MAGENTA_RGB EXAM_RGB(31, 0, 31)
 enum lockstage { LOCK_STAGE1, LOCK_STAGE2, LOCK_STAGE3 };
 extern bool exam_lock; extern bool os_extras; extern bool lockmode_on_home;
 void lockmode_draw_R(uint16_t *vram, bool on);
