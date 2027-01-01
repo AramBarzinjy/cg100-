@@ -49,10 +49,10 @@ void lockmode_draw_border(uint16_t *vram)
     bool border_flash = (s == LOCK_STAGE3 && (t / 600u) % 2u == 0u);
     uint16_t c = border_flash ? EXAM_RGB(255,0,255) : EXAM_MAGENTA_RGB;
     int W = DWIDTH, H = DHEIGHT, th = 3;
-    drect(0, 0, W - th, H, c);
-    drect(0, H - th, W, H, c);
-    drect(W - th, 0, th, H, c);
-    drect(W - th, 0, W, H, c);
+    drect(0, 0, W, th, c);     /* top    */
+    drect(0, H - th, W, H, c); /* bottom */
+    drect(0, 0, th, H, c);     /* left   */
+    drect(W - th, 0, W, H, c); /* right  */
 }
 
 void lockmode_draw_exam_icon(void)
