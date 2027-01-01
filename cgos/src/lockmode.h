@@ -10,9 +10,9 @@
  *   Stage 3  last ~30min      R slow + magenta border flashes too
  * Magenta = CASIO Line-Color-4 (UK Exam Mode) = RGB565 0xF81F (#FF00FF),
  * captured from this repo own theme.c, not the color-shifted photo.
+#include "cg.h"
 #ifndef LOCKMODE_H
 #define LOCKMODE_H
-#include "cg.h"
 /* Self-contained: define locally so the overlay builds on either gint include path. */
 #ifndef EXAM_RGB
 #define EXAM_RGB(r, g, b) C_RGB(r, g, b)
