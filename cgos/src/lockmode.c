@@ -68,7 +68,7 @@ void lockmode_draw_exam_icon(void)
 
 void lockmode_draw(void)
 {
-#if EXAM_LOCK && exam_lock && os_extras
+#if EXAM_LOCK
     uint16_t *v = gint_vram;
     lockmode_draw_R(v, r_on_now(cg_ms()));
     lockmode_draw_border(v);

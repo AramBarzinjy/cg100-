@@ -11,7 +11,7 @@
  *   Stage 2  15min..~11.5h   R box ON3s/OFF3s (slow)
  *   Stage 3  last ~30min      R slow + magenta border flashes too
  * Magenta = CASIO Line-Color-4 (UK Exam Mode) = RGB565 0xF81F (#FF00FF),
- * captured from this repo own theme.c, not the color-shifted photo.
+ * captured from this repo own theme.c, not the color-shifted photo. */
 #include "cg.h"
 #ifndef LOCKMODE_H
 #define LOCKMODE_H
