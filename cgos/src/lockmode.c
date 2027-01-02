@@ -3,7 +3,7 @@
 /* Exam-mode state. exam_enter()/exam_leave() (apps.c HOME toggle) set/clear it;
  * cleared again at GO_HOME. Host guard: invisible when host APIs absent. */
 bool exam_lock = false;
-bool os_extras = true;
+/* os_extras is defined exactly once (apps.c); extern-declared via lockmode.h. */
 /* Set by apps.c when the active screen is the HOME grid (gates the Exam icon). */
 bool lockmode_on_home = false;
 
