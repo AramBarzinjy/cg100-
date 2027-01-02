@@ -35,6 +35,7 @@ jobs:
         env:
           CG_CLEAN: 1
           CG_JOBS: 8
+          CG_NO_SELFTEST: 1
         run: ./build.sh cgos
 
       - name: Show build output

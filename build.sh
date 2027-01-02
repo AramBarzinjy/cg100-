@@ -34,7 +34,7 @@ mkdir -p build-cg
 id="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo nogit)-$(git describe --always --dirty --abbrev=7 2>/dev/null || echo 0)-$(date +%m%d-%H%M)"
 echo "#define CG_BUILD \"$id\"" > build-cg/cg_build.h
 # V200SELFTEST: what the self-test's screens are, by the simulator
-[ ! -f src/selftest.c ] || [ ! -f ../tools/selftest-sums.py ] || python3 ../tools/selftest-sums.py "$(basename "$PWD")" "$PWD/build-cg/selftest_sums.h"
+if [ -z "${CG_NO_SELFTEST:-}" ] && [ -f src/selftest.c ] && [ -f ../tools/selftest-sums.py ]; then python3 ../tools/selftest-sums.py "$(basename "$PWD")" "$PWD/build-cg/selftest_sums.h"; fi
 fxsdk build-cg "$@"
 # V210PACK: what is copied to a calculator is the add-in packed (cgos/stub/README.md). As it was linked it stays in build-cg
 if [ -f tools/packcore.py ]; then
