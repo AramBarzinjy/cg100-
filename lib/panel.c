@@ -11,7 +11,7 @@
    every 10 to 25 ms. If they don't, nothing waits: a write is then one block sent as fast as the bus takes it, as before. */
 #include "cg.h"
 
-#include "lockmode.h"
+#include "../cgos/src/lockmode.h"
 
 #include <gint/dma.h>
 #include <gint/drivers/r61524.h>
